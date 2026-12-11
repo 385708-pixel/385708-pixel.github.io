@@ -16,11 +16,21 @@
       var manifestNode = document.getElementById('manifest-link');
       if (manifestNode) {
         manifestNode.parentNode.removeChild(manifestNode);
-        console.log('iOS環境のため、PWAマニフェストを無効化しました（ブラウザ起動を強制）');
       }
+    }
+
+    // ▼ ここから追加：過去に登録されたService Workerをすべて解除する処理
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(registrations) {
+        for (let registration of registrations) {
+          registration.unregister();
+          console.log('古いService Workerを解除しました:', registration.scope);
+        }
+      });
     }
   })();
 </script>
+
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
